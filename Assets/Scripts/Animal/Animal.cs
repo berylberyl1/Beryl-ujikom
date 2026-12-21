@@ -26,13 +26,12 @@ public class Animal : MonoBehaviour
     {
         if(other.CompareTag("Pizza") && isAlive)
         {
-            Debug.Log("Hit by Pizza");
+            Destroy(other.gameObject);
             audioSource.PlayOneShot(HitSound);
             gameManager.ShotAnimal(this);
         }
         if(other.CompareTag("Finish") && isAlive)
         {
-            Debug.Log("Animal Escaped");
             gameManager.AnimalEscaped(this);
         }
     }

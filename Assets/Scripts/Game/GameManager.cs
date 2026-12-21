@@ -27,8 +27,10 @@ public class GameManager : MonoBehaviour
     public GameObject camera1;
     public GameObject camera2;
 
-    public AudioSource audioSource;
+    public AudioSource audioSourceEnd;
+    public AudioSource audioSourceHit;
     public AudioClip EndSound;
+    public AudioClip HitSound;
 
     void Start()
     {
@@ -89,7 +91,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = endMenu.activeSelf ? 0.1f : 1f;
         camera1.SetActive(!camera1.activeSelf);
         camera2.SetActive(!camera2.activeSelf);
-        audioSource.PlayOneShot(EndSound);
+        audioSourceEnd.PlayOneShot(EndSound);
     }
 
     void SpawnAnimal()
@@ -141,6 +143,7 @@ public class GameManager : MonoBehaviour
     void UpdateScoreText()
     {
         scoreText.text = "Score: " + score;
+        audioSourceHit.PlayOneShot(HitSound);
     }
 
     void UpdateFinalScoreText()
