@@ -3,15 +3,14 @@ using UnityEngine;
 public class Animal : MonoBehaviour
 {
     private GameManager gameManager;
-    private Vector2 mapHalfSize;
 
     public float movSpeed = 2.5f;
 
-    public void Initialize(GameManager gameManager, Vector2 mapHalfSize)
-    {
-        this.gameManager = gameManager;
-        this.mapHalfSize = mapHalfSize;
+    public bool isAlive = true;
 
+    public void Initialize(GameManager manager)
+    {
+        gameManager = manager;
     }
 
     void Update()
@@ -20,14 +19,14 @@ public class Animal : MonoBehaviour
         transform.position += direction * Time.deltaTime * movSpeed;
     }
 
-    void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
-        if(other.CompareTag("Pizza"))
+        if(other.CompareTag("Pizza") && isAlive)
         {
             Debug.Log("Hit by Pizza");
             gameManager.ShotAnimal(this);
         }
-        if(other.CompareTag("Finish"))
+        if(other.CompareTag("Finish") && isAlive)
         {
             Debug.Log("Animal Escaped");
             gameManager.AnimalEscaped(this);

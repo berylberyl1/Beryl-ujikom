@@ -13,13 +13,70 @@ public class GameManager : MonoBehaviour
     public Animal animalPrefab;
     public int maxAnimal = 5;    
 
+    private int currentAnimalCount = 0;
+
+    public float countdownTime = 30f;
+    private float currentTime;
+    private bool isCountingDown = false;
+    private bool isGameOver = false;
+
+    public GameObject ingameMenu;
+    public GameObject endMenu;
+
     void Start()
     {
+        ingameMenu.SetActive(false);
+        endMenu.SetActive(false);
         UpdateScoreText();
+        currentTime = countdownTime;
+        UpdateTimeText();
+        isCountingDown = true;
         for (int i = 0; i < maxAnimal; i++)
         {
             SpawnAnimal();
         }
+    }
+
+    void Update()
+    {
+        if (isCountingDown && !isGameOver)
+        {
+            currentTime -= Time.deltaTime;
+            if (currentTime <= 0f)
+            {
+                currentTime = 0f;
+                isCountingDown = false;
+                isGameOver = true;
+                ToggleEndMenu();
+            }
+            UpdateTimeText();
+        }
+
+        if(Input.GetKey(KeyCode.Escape))
+        {
+            if(ingameMenu.activeSelf)
+            {
+                ingameMenu.SetActive(false);
+                Time.timeScale = 1f;
+            }
+            else
+            {
+                ingameMenu.SetActive(true);
+                Time.timeScale = 0f;
+            }
+        }
+    }
+
+    public void ToggleMenu()
+    {
+        ingameMenu.SetActive(!ingameMenu.activeSelf);
+        Time.timeScale = ingameMenu.activeSelf ? 0f : 1f;
+    }
+
+    public void ToggleEndMenu()
+    {
+        endMenu.SetActive(!endMenu.activeSelf);
+        Time.timeScale = endMenu.activeSelf ? 0f : 1f;
     }
 
     void SpawnAnimal()
@@ -35,12 +92,15 @@ public class GameManager : MonoBehaviour
             Quaternion.identity
         );
 
-        newAnimal.Initialize(this, mapHalfSize);
+        newAnimal.Initialize(this);
+        currentAnimalCount++;
     }
 
     public void ShotAnimal(Animal animal)
     {
+        animal.isAlive = false;
         Destroy(animal.gameObject);
+        currentAnimalCount--;
         score = score + 1;
         Debug.Log("Score: " + score);
         UpdateScoreText();
@@ -49,7 +109,9 @@ public class GameManager : MonoBehaviour
 
     public void AnimalEscaped(Animal animal)
     {
+        animal.isAlive = false;
         Destroy(animal.gameObject);
+        currentAnimalCount--;
         score = score - 3;
         if(score < 0)
         {
@@ -60,14 +122,16 @@ public class GameManager : MonoBehaviour
         SpawnAnimal();
     }
 
+    
+
 
     void UpdateScoreText()
     {
         scoreText.text = "Score: " + score;
     }
 
-    // void UpdateTimeText(float time)
-    // {
-    //     timeText.text = "Time: " + time.ToString("F1");
-    // }
+    void UpdateTimeText()
+    {
+        timeText.text = "Timer: " + Mathf.CeilToInt(currentTime).ToString();
+    }
 }

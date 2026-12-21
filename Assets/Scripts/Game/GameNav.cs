@@ -8,6 +8,11 @@ public class GameNav : MonoBehaviour
         SceneManager.LoadScene("Gameplay");
     }
 
+    public void BackToMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
+
     public void Quit()
     {
         Application.Quit();

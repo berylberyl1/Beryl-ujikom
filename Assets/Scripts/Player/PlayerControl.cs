@@ -3,28 +3,63 @@ using UnityEngine;
 public class PlayerControl : MonoBehaviour
 {
     private float speed = 5f;
-    private Rigidbody rb;
+
+    public PizzaBullet pizzaPrefab;
+    public Transform pizzaSpawnPoint;
+    
+    private Animator animator;
+
+    private void Awake()
+    {
+        animator = GetComponent<Animator>();
+    }
 
     void Start()
     {
-        rb = GetComponent<Rigidbody>();
         
     }
     
     void Update()
     {
-        if(Input.GetKey(KeyCode.A))
+        if(Input.GetKey(KeyCode.A)||Input.GetKey(KeyCode.LeftArrow))
         {
             transform.Translate(Vector3.left * Time.deltaTime * speed);
+            animator.SetBool("StrafeLeft", true);
         }
-        if(Input.GetKey(KeyCode.D))
+        else
+        {
+            animator.SetBool("StrafeLeft", false);
+        }
+        if(Input.GetKey(KeyCode.D)||Input.GetKey(KeyCode.RightArrow))
         {
             transform.Translate(Vector3.right * Time.deltaTime * speed);
+            animator.SetBool("StrafeRight", true);
         }
-        if(Input.GetKey(KeyCode.Space))
+        else
         {
-            Debug.Log("Shoot");
+            animator.SetBool("StrafeRight", false);
         }
-        
+        if(Input.GetMouseButtonDown(0)||Input.GetKeyDown(KeyCode.Space))
+        {
+            animator.SetBool("Throw", true);
+            SpawnPizza();
+        }
+        else
+        {
+            animator.SetBool("Throw", false);
+        }
+    }
+
+    void SpawnPizza()
+    {
+        Vector3 spawnPosition = pizzaSpawnPoint.position;
+
+        PizzaBullet newPizza = Instantiate(
+            pizzaPrefab,
+            spawnPosition,
+            Quaternion.identity
+        );
+
+        newPizza.Initialize(this);
     }
 }
