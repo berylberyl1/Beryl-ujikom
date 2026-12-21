@@ -8,6 +8,9 @@ public class Animal : MonoBehaviour
 
     public bool isAlive = true;
 
+    public AudioSource audioSource;
+    public AudioClip HitSound;
+
     public void Initialize(GameManager manager)
     {
         gameManager = manager;
@@ -24,6 +27,7 @@ public class Animal : MonoBehaviour
         if(other.CompareTag("Pizza") && isAlive)
         {
             Debug.Log("Hit by Pizza");
+            audioSource.PlayOneShot(HitSound);
             gameManager.ShotAnimal(this);
         }
         if(other.CompareTag("Finish") && isAlive)

@@ -4,6 +4,7 @@ using TMPro;
 public class GameManager : MonoBehaviour
 {
     public TMP_Text scoreText;
+    public TMP_Text finalScoreText;
     public TMP_Text timeText;
 
     public Vector2 mapHalfSize = new Vector2(10f, 10f);
@@ -22,9 +23,17 @@ public class GameManager : MonoBehaviour
 
     public GameObject ingameMenu;
     public GameObject endMenu;
+    
+    public GameObject camera1;
+    public GameObject camera2;
+
+    public AudioSource audioSource;
+    public AudioClip EndSound;
 
     void Start()
     {
+        camera1.SetActive(true);
+        camera2.SetActive(false);
         ingameMenu.SetActive(false);
         endMenu.SetActive(false);
         UpdateScoreText();
@@ -47,6 +56,7 @@ public class GameManager : MonoBehaviour
                 currentTime = 0f;
                 isCountingDown = false;
                 isGameOver = true;
+                UpdateFinalScoreText();
                 ToggleEndMenu();
             }
             UpdateTimeText();
@@ -76,7 +86,10 @@ public class GameManager : MonoBehaviour
     public void ToggleEndMenu()
     {
         endMenu.SetActive(!endMenu.activeSelf);
-        Time.timeScale = endMenu.activeSelf ? 0f : 1f;
+        Time.timeScale = endMenu.activeSelf ? 0.1f : 1f;
+        camera1.SetActive(!camera1.activeSelf);
+        camera2.SetActive(!camera2.activeSelf);
+        audioSource.PlayOneShot(EndSound);
     }
 
     void SpawnAnimal()
@@ -128,6 +141,11 @@ public class GameManager : MonoBehaviour
     void UpdateScoreText()
     {
         scoreText.text = "Score: " + score;
+    }
+
+    void UpdateFinalScoreText()
+    {
+        finalScoreText.text = "Score: " + score;
     }
 
     void UpdateTimeText()

@@ -9,6 +9,9 @@ public class PlayerControl : MonoBehaviour
     
     private Animator animator;
 
+    public AudioSource audioSource;
+    public AudioClip ThrowSound;
+
     private void Awake()
     {
         animator = GetComponent<Animator>();
@@ -42,6 +45,7 @@ public class PlayerControl : MonoBehaviour
         if(Input.GetMouseButtonDown(0)||Input.GetKeyDown(KeyCode.Space))
         {
             animator.SetBool("Throw", true);
+            audioSource.PlayOneShot(ThrowSound);
             SpawnPizza();
         }
         else
